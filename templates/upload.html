@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Upload Policy - GovAlign{% endblock %}
+{% block content %}
+    <h1>Upload Policy</h1>
+    <p class="subtitle">Add a policy document to check for staleness and cross-policy conflicts.</p>
+
+    <div class="card">
+        {% if error %}<div class="error-msg">{{ error }}</div>{% endif %}
+        <form method="POST">
+            <label>Policy Title</label>
+            <input type="text" name="title" placeholder="e.g. Password Policy v2.1" required>
+
+            <label>Authoring Department</label>
+            <input type="text" name="department" placeholder="e.g. IT Security" required>
+
+            <label>Last Review Date</label>
+            <input type="date" name="last_review_date" required>
+
+            <label>Policy Text</label>
+            <textarea name="policy_text" placeholder="Paste the full policy text here..." required></textarea>
+
+            <button type="submit">Upload &amp; Analyze</button>
+        </form>
+    </div>
+{% endblock %}

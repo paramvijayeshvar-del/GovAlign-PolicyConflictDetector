@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}GovAlign{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/upload" class="brand">GovAlign</a>
+        <nav>
+            <a href="/upload" class="{{ 'active' if active == 'upload' }}">Upload</a>
+            <a href="/dashboard" class="{{ 'active' if active == 'dashboard' }}">Dashboard</a>
+            <a href="/conflicts" class="{{ 'active' if active == 'conflicts' }}">Findings</a>
+        </nav>
+    </div>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

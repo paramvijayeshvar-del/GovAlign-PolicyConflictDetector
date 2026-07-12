@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - GovAlign{% endblock %}
+{% block content %}
+    <h1>Policy Dashboard</h1>
+    <p class="subtitle">Overview of every uploaded policy and its review status.</p>
+
+    <div class="card">
+        {% if not policies %}
+        <div class="empty-state">
+            <div class="icon">📄</div>
+            <p>No policies uploaded yet.</p>
+            <a href="/upload" class="btn">Upload your first policy</a>
+        </div>
+        {% else %}
+        <table>
+            <tr><th>Title</th><th>Department</th><th>Last Review</th><th>Status</th></tr>
+            {% for p in policies %}
+            <tr>
+                <td><strong>{{ p.title }}</strong></td>
+                <td>{{ p.department }}</td>
+                <td>{{ p.last_review_date }}</td>
+                <td>
+                    <span class="status-dot {{ 'status-stale' if p.status == 'Stale' else 'status-fresh' }}">
+                        {{ p.status }}
+                    </span>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+    </div>
+
+    <a href="/conflicts" class="btn">View Findings →</a>
+{% endblock %}

@@ -1,0 +1,16 @@
+policy_a_text,policy_b_text,is_finding
+All employees must rotate their passwords every 90 days.,Password rotation shall not be required for cloud systems.,1
+Systems must be encrypted.,Encryption is required for all databases.,0
+Multi-factor authentication is required.,MFA must not be bypassed.,0
+Data must be retained for 7 years.,Data deletion shall not occur before 7 years.,0
+All customer data must be encrypted at rest.,Encryption of customer records is prohibited on legacy systems.,1
+Multi-factor authentication is required for all admin accounts.,MFA is not required for internal service accounts.,1
+Incident response teams must report breaches within 24 hours.,Passwords must be rotated every 90 days.,0
+Passwords must contain at least 12 characters with uppercase and special characters.,Password complexity requires a minimum of 12 characters including special characters.,0
+Access control authorization is required for all sensitive systems.,Access authorization to sensitive systems is prohibited without manager approval.,1
+Any security incident must be reported within 24 hours of discovery.,Security breaches must be reported within 24 hours to the compliance team.,0
+Employees must rotate their passwords every 60 days.,Employees must not rotate their passwords more than once per quarter.,1
+Visitors must sign in at the front desk before entering the building.,All cloud-hosted systems must enforce multi-factor authentication.,0
+This policy applies to all full-time staff. Employees must rotate their passwords quarterly. Violations will be reported to HR.,Password rotation shall not be required for privileged accounts.,1
+Multi-factor authentication must not be bypassed under any circumstances.,Circumventing multi-factor authentication is strictly prohibited.,0
+Encryption keys must be rotated annually for compliance purposes.,Physical access badges must be renewed every 12 months.,0

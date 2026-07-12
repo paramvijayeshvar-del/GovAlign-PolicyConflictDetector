@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Findings - GovAlign{% endblock %}
+{% block content %}
+    <h1>Policy Findings</h1>
+    <p class="subtitle">Conflicts, redundancies, and staleness detected across your policies.</p>
+
+    {% if health %}
+    <div class="health-grid">
+        {% for name, score in health.items() %}
+        <div class="health-card">
+            <div class="name">{{ 'Overall' if name == 'overall' else name }}</div>
+            <div class="score {{ 'score-high' if score >= 80 else ('score-mid' if score >= 50 else 'score-low') }}">{{ score }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if not findings %}
+    <div class="card">
+        <div class="empty-state">
+            <div class="icon">✅</div>
+            <p>No findings yet. Upload two or more policies covering related topics to see cross-checks here.</p>
+        </div>
+    </div>
+    {% endif %}
+
+    {% for f in findings %}
+    <div class="finding sev-{{ f.severity.lower() }}">
+        <span class="badge badge-{{ f.severity.lower() }}">{{ f.finding_type.replace('_', ' ') }}</span>
+        <span class="badge badge-low">{{ f.severity }}</span>
+        <div class="finding-desc">{{ f.description }}</div>
+        <div class="finding-rec"><strong>Recommendation:</strong> {{ f.recommendation }}</div>
+        {% if f.compliance_impact %}
+        <div class="finding-compliance">🔗 {{ f.compliance_impact | join(' · ') }}</div>
+        {% endif %}
+    </div>
+    {% endfor %}
+{% endblock %}
